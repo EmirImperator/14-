@@ -1,0 +1,18 @@
+body { 
+    font-family: 'Segoe UI', sans-serif; 
+    margin: 0;
+    padding: 0;
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    height: 100vh; 
+
+    /* ВСТАВЛЯЙ СВОЮ ССЫЛКУ НИЖЕ В КАВЫЧКИ */
+    background-image: url('https://www.bbc.com/ukrainian/ukraine_in_russian/2015/06/150626_ru_s_culture_review');
+    
+    /* Эти настройки обязательны, чтобы картинка не дублировалась и была на весь экран */
+    background-size: cover;        /* Растянуть на всё окно */
+    background-position: center;   /* Центрировать */
+    background-repeat: no-repeat;  /* Не повторять */
+    background-attachment: fixed;  /* Зафиксировать при скролле */
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Чат с Рэмбо</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            margin: 0;
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+
+            /* --- СЮДА ВСТАВЛЯЙ СВОЮ ССЫЛКУ --- */
+            background-image: url('https://am.ozon.com/product/poster-rembo-rambo-pervaya-krov-stallone-dekor-doma-80-x-43-sm-1101685112/');
+            /* ---------------------------------- */
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        #chat-window { 
+            width: 400px; 
+            background: rgba(255, 255, 255, 0.9); /* Полупрозрачный белый */
+            height: 550px; 
+            display: flex; 
+            flex-direction: column; 
+            border-radius: 15px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3); 
+            overflow: hidden;
+            backdrop-filter: blur(5px); /* Легкое размытие фона за чатом */
+        }
+
+        .header { background: #2b5e2d; color: white; padding: 15px; text-align: center; font-weight: bold; }
+
+        #messages { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+        
+        .msg { padding: 10px 14px; border-radius: 15px; font-size: 14px; max-width: 75%; }
+        .my-msg { background: #0084ff; color: white; align-self: flex-end; }
+        .echo-msg { background: #e9e9eb; color: #333; align-self: flex-start; }
+        
+        .status { font-size: 12px; color: #666; text-align: center; margin: 10px 0; }
+
+        .input-box { display: flex; padding: 15px; background: #fff; border-top: 1px solid #eee; }
+        input { flex: 1; border: 1px solid #ddd; padding: 10px 15px; border-radius: 20px; outline: none; }
+        button { background: #2b5e2d; color: white; border: none; padding: 0 20px; border-radius: 20px; margin-left: 8px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div id="chat-window">
+    <div class="header">Связь с Рэмбо</div>
+    <div id="messages">
+        <div id="statusLabel" class="status">Ожидание сигнала...</div>
+    </div>
+    <div class="input-box">
+        <input type="text" id="textInput" placeholder="Напиши что-нибудь..." autocomplete="off">
+        <button onclick="send()">OK</button>
+    </div>
+</div>
+
+<script>
+    const msgContainer = document.getElementById('messages');
+    const inputField = document.getElementById('textInput');
+    const statusLabel = document.getElementById('statusLabel');
+
+    const socket = new WebSocket('wss://ws.postman-echo.com/raw');
+
+    socket.onopen = () => {
+        statusLabel.textContent = "✅ Рэмбо на связи";
+    };
+
+    socket.onmessage = (event) => {
+        addMessage("Рэмбо: " + event.data, "echo-msg");
+    };
+
+    function send() {
+        const text = inputField.value.trim();
+        if (text && socket.readyState === WebSocket.OPEN) {
+            socket.send(text);
+            addMessage("Вы: " + text, "my-msg");
+            inputField.value = '';
+        }
+    }
+
+    inputField.addEventListener("keypress", (e) => { if (e.key === "Enter") send(); });
+
+    function addMessage(text, className) {
+        const div = document.createElement('div');
+        div.className = "msg " + className;
+        div.textContent = text;
+        msgContainer.appendChild(div);
+        msgContainer.scrollTop = msgContainer.scrollHeight;
+    }
+</script>
+
+</body>
+</html>
